@@ -1,0 +1,41 @@
+# Minimal local stack to test custom changes: builds from the current source tree.
+# Run: docker compose up --build   (open http://localhost:8080)
+services:
+  postgresql:
+    image: postgres:18.7
+    environment:
+      POSTGRES_DB: recipes
+      POSTGRES_USER: recipes
+      POSTGRES_PASSWORD: recipes
+    # Postgres 18+ expects a single mount at /var/lib/postgresql (see prod/postgres.yaml)
+    volumes:
+      - db_data:/var/lib/postgresql
+
+  web_recipes:
+    build:
+      context: .
+      args:
+        VERSION: ${VERSION:-dev}  # Shown in the UI.
+    environment:
+      DEBUG: "1"
+      SECRET_KEY: dev
+      ALLOWED_HOSTS: "*"
+      DB_ENGINE: django.db.backends.postgresql
+      POSTGRES_HOST: postgresql
+      POSTGRES_DB: recipes
+      POSTGRES_USER: recipes
+      POSTGRES_PASSWORD: recipes
+      # Builds the Vue 3 frontend from ./vue3 at container startup (plugin.py).
+      PLUGINS_BUILD: "1"
+      COMMENT_PREF_DEFAULT: "0"
+      ENABLE_SIGNUP: "0"
+    ports:
+      - "8080:80"
+    volumes:
+      - mediafiles:/opt/recipes/mediafiles
+    depends_on:
+      - postgresql
+
+volumes:
+  db_data:
+  mediafiles:

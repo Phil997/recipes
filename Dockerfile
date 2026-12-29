@@ -1,11 +1,16 @@
 FROM python:3.14-alpine3.24
 
+ARG VERSION
+
 #Install all dependencies.
 RUN apk add --no-cache postgresql-libs postgresql-client gettext zlib libjpeg libwebp libxml2-dev libxslt-dev openldap git libgcc libstdc++ nginx tini envsubst nodejs npm
 
 #Print all logs without buffering it.
 ENV PYTHONUNBUFFERED=1 \
-    DOCKER=true
+    DOCKER=true \
+    TANDOOR_VERSION=${VERSION}
+
+LABEL org.opencontainers.image.version=${VERSION}
 
 #This port will be used by gunicorn.
 EXPOSE 80 8080

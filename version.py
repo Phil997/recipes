@@ -7,6 +7,9 @@ import traceback
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 PLUGINS_DIRECTORY = os.path.join(BASE_DIR, 'recipes', 'plugins')
 
+TANDOOR_VERSION = os.environ.get("TANDOOR_VERSION", "")
+UPSTREAM_REF = os.environ.get("UPSTREAM_REF", "")
+
 version_info = []
 tandoor_tag = ''
 tandoor_hash = ''
@@ -73,4 +76,5 @@ with open('cookbook/version_info.py', 'w+', encoding='UTF-8') as f:
     print(f"writing version info {version_info}")
     if not tandoor_tag:
         tandoor_tag = tandoor_hash
-    f.write(f'TANDOOR_VERSION = "{tandoor_tag}"\nTANDOOR_REF = "{tandoor_hash}"\nVERSION_INFO = {version_info}')
+    final_version = os.environ.get("TANDOOR_VERSION", tandoor_tag)
+    f.write(f'TANDOOR_VERSION = "{final_version}"\nTANDOOR_REF = "{tandoor_hash}"\nUPSTREAM_REF = "{UPSTREAM_REF}"\nVERSION_INFO = {version_info}')
