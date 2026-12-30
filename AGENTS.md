@@ -19,3 +19,4 @@ The versioning scheme follows the pattern `<upstream>-<personal>` (e.g. `2.7.12-
 - After updating markdown files check them with the `check-markdown` skill
 - All custom prod changes should be listed in a small listing in the README.
   - dev only changes are should there not be mentioned
+- When answering questions or describing changes, always include where in the UI the affected element appears so the user can locate it

@@ -68,7 +68,7 @@
         </v-main>
 
         <!-- completely hide in print mode because setting d-print-node keeps layout -->
-        <v-navigation-drawer v-if="lgAndUp && useUserPreferenceStore().isAuthenticated && !useUserPreferenceStore().isPrintMode">
+        <v-navigation-drawer v-if="lgAndUp && useUserPreferenceStore().isAuthenticated && !useUserPreferenceStore().isPrintMode && false">
             <v-list>
                 <menu-user-info></menu-user-info>
                 <v-divider></v-divider>
@@ -89,9 +89,17 @@
 
         </v-navigation-drawer>
 
-        <v-bottom-navigation grow v-if="useUserPreferenceStore().isAuthenticated && !lgAndUp && !useUserPreferenceStore().isPrintMode">
+        <v-bottom-navigation grow v-if="useUserPreferenceStore().isAuthenticated && !lgAndUp && !useUserPreferenceStore().isPrintMode && false">
             <v-btn value="recent" :to="{ name: 'StartPage', params: {} }">
                 <v-icon icon="fa-fw fas fa-book "/>
+            </v-btn>
+
+            <v-btn value="favorites" to="/mealplan">
+                <v-icon icon="fa-fw fas fa-calendar-alt"></v-icon>
+            </v-btn>
+
+            <v-btn value="nearby" to="/shopping">
+                <v-icon icon="fa-fw fas fa-shopping-cart"></v-icon>
             </v-btn>
 
             <v-btn value="nearby">
