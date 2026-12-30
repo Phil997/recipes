@@ -13,6 +13,7 @@ This repository is a personal fork of [vabene1111/recipes](https://github.com/va
 3. Hide the main navigation completely and hide Meal Plan, Shopping, Pantry and Database entries from Settings and from the recipe context menu
 4. Use the search page as the main page. Path `/` as default (also when clicking the logo) and move the start page to `/home`
 5. Show the Tandoor version next to the logo in the top navigation bar
+6. Hide keywords/tags below recipe tiles on search and start page
 
 ## Versioning
 

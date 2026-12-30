@@ -17,7 +17,7 @@
                 </div>
             </div>
             <!--            <p class="text-disabled">{{ props.recipe.createdBy.displayName}}</p>-->
-            <keywords-component variant="outlined" :keywords="props.recipe.keywords" :max-keywords="3" v-if="props.showKeywords">
+            <keywords-component variant="outlined" :keywords="props.recipe.keywords" :max-keywords="3" v-if="false">
                 <template #prepend>
 
                     <v-chip class="mb-1 me-1" size="x-small" label variant="outlined" v-if="recipe._private">
