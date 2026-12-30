@@ -128,7 +128,7 @@
 
         <template v-if="recipes.length > 0 && useUserPreferenceStore().deviceSettings.search_viewMode == 'grid'">
             <v-row>
-                <v-col cols="6" md="4" v-for="r in recipes" :key="r.id" class="pa-0">
+                <v-col cols="6" md="3" v-for="r in recipes" :key="r.id" class="pa-0">
                     <recipe-card :recipe="r"></recipe-card>
                 </v-col>
 
