@@ -16,6 +16,8 @@
                        v-if="useUserPreferenceStore().userSettings.navShowLogo && useUserPreferenceStore().activeSpace.navLogo != undefined"></v-img>
             </router-link>
 
+            <span class="ms-2 d-inline">{{ useUserPreferenceStore().serverSettings.version }}</span>
+
             <v-spacer></v-spacer>
             <global-search-dialog></global-search-dialog>
             <v-btn icon="$add" class="d-print-none" data-tour="nav-add">
