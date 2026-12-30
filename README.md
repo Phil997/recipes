@@ -17,6 +17,7 @@ This repository is a personal fork of [vabene1111/recipes](https://github.com/va
    - Hide keywords/tags below recipe tiles on search and start page
    - Show 4 recipe tiles per row on desktop in the search page
    - Use a smaller recipe title font on the mobile recipe view
+7. Change servings directly in the recipe overview
 
 ## Versioning
 

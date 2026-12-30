@@ -49,11 +49,14 @@
                         </v-col>
                         <v-col class="pt-1 pb-1">
 
-                            <div class="cursor-pointer">
-                                <i class="fas fa-sort-numeric-up fa-fw mr-1"></i> {{ servings }} <br/>
+                            <div>
+                                <i class="fas fa-sort-numeric-up fa-fw mr-1"></i>
+                                <v-number-input v-if="!useUserPreferenceStore().isPrintMode" v-model="servings"
+                                                control-variant="stacked" :precision="2" :min="0" :step="1"
+                                                hide-details density="compact" class="d-inline-block"
+                                                style="width: 100px; vertical-align: middle"></v-number-input>
+                                <span v-else>{{ servings }}</span> <br/>
                                 <div class="text-grey"><span v-if="recipe.servingsText">{{ recipe.servingsText }}</span><span v-else>{{ $t('Servings') }}</span></div>
-                                <recipe-scaling-dialog :recipe="recipe" :number="servings" @confirm="(s: number) => {servings = s}" title="Servings">
-                                </recipe-scaling-dialog>
                             </div>
                         </v-col>
                     </v-row>
@@ -103,11 +106,14 @@
                                 <div class="text-grey">{{ $t('WaitingTime') }}</div>
                             </v-col>
                             <v-col>
-                                <div class="cursor-pointer">
-                                    <i class="fas fa-sort-numeric-up fa-fw mr-1"></i> {{ servings }} <br/>
+                                <div>
+                                    <i class="fas fa-sort-numeric-up fa-fw mr-1"></i>
+                                    <v-number-input v-if="!useUserPreferenceStore().isPrintMode" v-model="servings"
+                                                    control-variant="stacked" :precision="2" :min="0" :step="1"
+                                                    hide-details density="compact" class="d-inline-block"
+                                                    style="width: 100px; vertical-align: middle"></v-number-input>
+                                    <span v-else>{{ servings }}</span> <br/>
                                     <div class="text-grey"><span v-if="recipe.servingsText">{{ recipe.servingsText }}</span><span v-else>{{ $t('Servings') }}</span></div>
-                                    <recipe-scaling-dialog :recipe="recipe" :number="servings" @confirm="(s: number) => {servings = s}" title="Servings">
-                                    </recipe-scaling-dialog>
                                 </div>
                             </v-col>
                         </v-row>
