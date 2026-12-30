@@ -6,18 +6,8 @@
                 <v-list-item :to="{ name: 'ModelEditPage', params: {model: 'recipe', id: recipe.id} }" prepend-icon="$edit">
                     {{ $t('Edit') }}
                 </v-list-item>
-                <v-list-item prepend-icon="$mealplan" @click="mealPlanDialog = true">
-                    {{ $t('Add_to_Plan') }}
-                </v-list-item>
-                <v-list-item prepend-icon="$shopping" link>
-                    {{ $t('Add_to_Shopping') }}
-                    <add-to-shopping-dialog :recipe="props.recipe"></add-to-shopping-dialog>
-                </v-list-item>
                 <v-list-item :to="{ name: 'PropertyEditorPage', query: {recipe: recipe.id} }" prepend-icon="fa-solid fa-table" link>
                     {{ $t('Property_Editor') }}
-                </v-list-item>
-                <v-list-item prepend-icon="$pantry" @click="addToPantry()" :loading="pantryLoading" link>
-                    {{ $t('Pantry') }}
                 </v-list-item>
                 <v-list-item prepend-icon="fa-solid fa-share-nodes" link>
                     {{ $t('Share') }}
@@ -37,24 +27,16 @@
         </v-menu>
     </v-btn>
 
-    <model-edit-dialog model="MealPlan" :itemDefaults="{recipe: recipe, servings: recipe.servings}" :close-after-create="false" :close-after-save="false"
-                       v-model="mealPlanDialog"></model-edit-dialog>
-
-    <pantry-booking-dialog booking-mode="add" v-model="pantryDialog" :food-id="pantryFoodId"></pantry-booking-dialog>
-
 </template>
 
 <script setup lang="ts">
 import {nextTick, PropType, ref} from 'vue'
 import {ApiApi, Recipe, RecipeFlat, RecipeOverview} from "@/openapi";
-import ModelEditDialog from "@/components/dialogs/ModelEditDialog.vue";
 import RecipeShareDialog from "@/components/dialogs/RecipeShareDialog.vue";
-import AddToShoppingDialog from "@/components/dialogs/AddToShoppingDialog.vue";
 import {ErrorMessageType, useMessageStore} from "@/stores/MessageStore.ts";
 import {useRouter} from "vue-router";
 import {useFileApi} from "@/composables/useFileApi.ts";
 import {useI18n} from "vue-i18n";
-import PantryBookingDialog from "@/components/dialogs/PantryBookingDialog.vue";
 
 const router = useRouter()
 const {t} = useI18n()
@@ -66,11 +48,7 @@ const props = defineProps({
     size: {type: String, default: 'medium'},
 })
 
-const mealPlanDialog = ref(false)
 const duplicateLoading = ref(false)
-const pantryDialog = ref(false)
-const pantryLoading = ref(false)
-const pantryFoodId = ref<number | undefined>(undefined)
 
 /**
  * create a duplicate of the recipe by pulling its current data and creating a new recipe with the same data
@@ -119,24 +97,6 @@ function duplicateRecipe() {
         useMessageStore().addError(ErrorMessageType.FETCH_ERROR, err)
         duplicateLoading.value = false
     })
-}
-
-/**
- * create a food based on the recipe name (or re-use existing one) and open the pantry booking dialog
- */
-function addToPantry() {
-    const api = new ApiApi()
-    if (props.recipe) {
-        pantryLoading.value = true
-        api.apiFoodCreate({food: {name: props.recipe.name}}).then(r => {
-            pantryFoodId.value = r.id
-            pantryDialog.value = true
-        }).catch(err => {
-            useMessageStore().addError(ErrorMessageType.CREATE_ERROR, err)
-        }).finally(() => {
-            pantryLoading.value = false
-        })
-    }
 }
 
 </script>

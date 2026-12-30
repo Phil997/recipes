@@ -1,13 +1,16 @@
 # Tandoor Recipes — Personal Fork
 
-This repository is a personal fork of [vabene1111/recipes](https://github.com/vabene1111/recipes), the Tandoor recipe manager.
+This repository is a personal fork of [vabene1111/recipes](https://github.com/vabene1111/recipes), the Tandoor recipe manager for private use.
 
-## Fork notice
-
-- This is a **personal fork** for private use.
 - **No pull requests** are opened back to the upstream project.
 - The upstream project is merged into this fork occasionally to stay up to date.
 - Changes in this repository are kept **minimal** and limited to as few files as possible to avoid merge conflicts.
+
+## Changes versus upstream
+
+1. Changes in `version.py` for personal versioning scheme
+2. Disable "Show Meal Plan on Start Page" by default in user settings
+3. Hide Meal Plan, Shopping, Pantry and Database entries from the main navigation (desktop drawer and mobile navigation), Settings and from the recipe context menu
 
 ## Versioning
 
@@ -15,11 +18,6 @@ This personal fork uses its own versioning scheme based on the upstream version:
 
 - **Git tag:** `personal-<upstream>-<personal>` (e.g. `personal-2.7.12-1.0`)
 - **Docker image:** `phil997/recipes:<upstream>-<personal>` (e.g. `phil997/recipes:2.7.12-1.0`)
-
-## Changes versus upstream
-
-1. Changes in `version.py` for personal versioning scheme
-2. Disable "Show Meal Plan on Start Page" by default in user settings
 
 ## Contribute
 

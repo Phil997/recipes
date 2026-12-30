@@ -94,14 +94,6 @@
                 <v-icon icon="fa-fw fas fa-book "/>
             </v-btn>
 
-            <v-btn value="favorites" to="/mealplan">
-                <v-icon icon="fa-fw fas fa-calendar-alt"></v-icon>
-            </v-btn>
-
-            <v-btn value="nearby" to="/shopping">
-                <v-icon icon="fa-fw fas fa-shopping-cart"></v-icon>
-            </v-btn>
-
             <v-btn value="nearby">
                 <v-icon icon="fa-fw fas fa-bars"></v-icon>
                 <v-bottom-sheet activator="parent" close-on-content-click>
