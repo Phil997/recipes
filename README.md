@@ -11,6 +11,7 @@ This repository is a personal fork of [vabene1111/recipes](https://github.com/va
 1. Changes in `version.py` for personal versioning scheme
 2. Disable "Show Meal Plan on Start Page" by default in user settings
 3. Hide Meal Plan, Shopping, Pantry and Database entries from the main navigation (desktop drawer and mobile navigation), Settings and from the recipe context menu
+4. Use the search page as the main page. Path `/` as default (also when clicking the logo) and move the start page to `/home`
 
 ## Versioning
 

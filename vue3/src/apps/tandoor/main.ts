@@ -16,7 +16,8 @@ import {TANDOOR_PLUGINS, TandoorPlugin} from "@/types/Plugins.ts";
 import {setupChunkReloadRecovery} from "@/utils/chunk_reload_utils";
 
 let routes = [
-    {path: '/', component: () => import("@/pages/StartPage.vue"), name: 'StartPage'},
+    {path: '/', component: () => import("@/pages/SearchPage.vue"), name: 'SearchPage', meta: {title: 'Search'}},
+    {path: '/home', component: () => import("@/pages/StartPage.vue"), name: 'StartPage'},
     // auth related views
     {path: '/account/login', component: () => import("@/pages/account/LoginPage.vue"), name: 'LoginPage' , meta: {title: 'Login'}},
     {path: '/account/signup', component: () => import("@/pages/account/SignUpPage.vue"), name: 'SignUpPage' , meta: {title: 'SignUp'}},
@@ -24,14 +25,14 @@ let routes = [
     {path: '/account/password-reset', component: () => import("@/pages/account/PasswordResetPage.vue"), name: 'PasswordResetPage' , meta: {title: 'PasswordReset'}},
     {path: '/account/email-confirm', component: () => import("@/pages/account/EmailConfirmPage.vue"), name: 'EmailConfirmPage' , meta: {title: 'EmailConfirmation'}},
 
-    {path: '/search', redirect: {name: 'StartPage'}},
+    {path: '/search', redirect: {name: 'SearchPage'}},
+    {path: '/advanced-search', redirect: {name: 'SearchPage'}},
     {path: '/test', component: () => import("@/pages/TestPage.vue"), name: 'view_test'},
     {path: '/welcome', component: () => import("@/pages/WelcomePage.vue"), name: 'WelcomePage', meta: {title: 'Welcome'}},
     {path: '/household-setup', component: () => import("@/pages/HouseholdPage.vue"), name: 'HouseholdPage', meta: {title: 'Household'}},
     {path: '/help', component: () => import("@/pages/HelpPage.vue"), name: 'HelpPage', meta: {title: 'Help'}},
 
     //{path: '/settings/:page', component: SettingsPage, name: 'view_settings_page', props: true},
-    {path: '/advanced-search', component: () => import("@/pages/SearchPage.vue"), name: 'SearchPage', meta: {title: 'Search'}},
     {path: '/shopping', component: () => import("@/pages/ShoppingListPage.vue"), name: 'ShoppingListPage', meta: {title: 'Shopping_list'}},
     {path: '/mealplan', component: MealPlanPage, name: 'MealPlanPage', meta: {title: 'Meal_Plan'}},
     {path: '/books', component: () => import("@/pages/BooksPage.vue"), name: 'BooksPage', meta: {title: 'Books'}},
