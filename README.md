@@ -19,6 +19,7 @@ This personal fork uses its own versioning scheme based on the upstream version:
 ## Changes versus upstream
 
 1. Changes in `version.py` for personal versioning scheme
+2. Disable "Show Meal Plan on Start Page" by default in user settings
 
 ## Contribute
 

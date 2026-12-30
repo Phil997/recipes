@@ -250,7 +250,7 @@ export const useUserPreferenceStore = defineStore('user_preference_store', () =>
             search_viewMode: 'grid',
             search_visibleFilters: [],
 
-            start_showMealPlan: true,
+            start_showMealPlan: false,
 
             general_tableItemsPerPage: 10,
             general_closedHelpAlerts: [],
