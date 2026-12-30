@@ -8,18 +8,15 @@ This repository is a personal fork of [vabene1111/recipes](https://github.com/va
 
 ## Changes versus upstream
 
-1. Changes in `version.py` for personal versioning scheme
+1. Changes in `version.py` for personal versioning scheme and show version in top nav bar
 2. Disable "Show Meal Plan on Start Page" by default in user settings
 3. Hide the main navigation completely and hide Meal Plan, Shopping, Pantry and Database entries from Settings and from the recipe context menu
 4. Use the search page as the main page. Path `/` as default (also when clicking the logo) and move the start page to `/home`
-5. Show the Tandoor version next to the logo in the top navigation bar
-6. Update tile overview
+5. Update tile overview
    - Hide keywords/tags below recipe tiles on search and start page
    - Show 4 recipe tiles per row on desktop in the search page
    - Use a smaller recipe title font on the mobile recipe view
-7. Change servings directly in the recipe overview
-
-## Versioning
+6. Change servings directly in the recipe overview
 
 This personal fork uses its own versioning scheme based on the upstream version:
 
@@ -42,19 +39,13 @@ This personal fork uses its own versioning scheme based on the upstream version:
 
 If not done yet, do: `git remote add upstream https://github.com/vabene1111/recipes.git`
 
-1. Get the newest branches from the upstream project:
+```bash
+git fetch upstream master
+```
 
-   ```bash
-   git fetch upstream master
-   git fetch upstream develop
-   ```
-
-2. Merge the upstream to `personal` branch
-
-    ```bash
-    git checkout personal
-    git merge upstream/develop
-    ```
+```bash
+git merge upstream/master --no-ff
+```
 
 ### Create and Publish new version
 
@@ -67,14 +58,14 @@ If not done yet, do: `git remote add upstream https://github.com/vabene1111/reci
 2. Create and push the Git tag:
 
     ```bash
-    git tag -a personal-$VERSION
+    git tag -a personal-$VERSION -m "Personal release $VERSION" && \
     git push origin personal-$VERSION
     ```
 
 3. Build the Docker image and push it to Docker Hub:
 
     ```bash
-    docker build \
+    docker build . \
         --build-arg VERSION=$VERSION \
         -t phil997/recipes:$VERSION
     ```
